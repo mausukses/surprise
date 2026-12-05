@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Josephine 💌</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          #ffdde1 0%,
+          #ee9ca7 50%,
+          #ffdde1 100%
+        );
+        font-family: "Georgia", serif;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* ==== AREA FOTO MELAYANG (DI LUAR SURAT) ==== */
+      .floating-gallery {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1; /* Di belakang surat & amplop */
+        overflow: hidden;
+      }
+
+      .floating-gallery img {
+        position: absolute;
+        width: 110px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 4px solid #fff;
+        box-shadow: 0 10px 25px rgba(180, 60, 80, 0.4);
+
+        /* Kondisi awal: diem di bawah */
+        opacity: 0;
+        transform: translateY(100vh) rotate(-10deg);
+        animation-play-state: paused;
+      }
+
+      /* Animasi terbang */
+      @keyframes flyUp1 {
+        0% {
+          opacity: 0;
+          transform: translateY(100vh) translateX(0) rotate(-10deg);
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-30vh) translateX(20px) rotate(10deg);
+        }
+      }
+      @keyframes flyUp2 {
+        0% {
+          opacity: 0;
+          transform: translateY(100vh) translateX(0) rotate(10deg);
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-30vh) translateX(-20px) rotate(-10deg);
+        }
+      }
+
+      /* Posisi & Delay (18 Foto) */
+      .float-img-1 {
+        left: 5%;
+        animation: flyUp1 8s linear infinite;
+        animation-delay: 0s;
+      }
+      .float-img-2 {
+        left: 12%;
+        animation: flyUp2 9s linear infinite;
+        animation-delay: 1.2s;
+      }
+      .float-img-3 {
+        left: 20%;
+        animation: flyUp1 7.5s linear infinite;
+        animation-delay: 2.5s;
+      }
+      .float-img-4 {
+        left: 28%;
+        animation: flyUp2 8.5s linear infinite;
+        animation-delay: 0.8s;
+      }
+      .float-img-5 {
+        left: 35%;
+        animation: flyUp1 9.5s linear infinite;
+        animation-delay: 3.2s;
+      }
+      .float-img-6 {
+        left: 42%;
+        animation: flyUp2 7s linear infinite;
+        animation-delay: 1.8s;
+      }
+      .float-img-7 {
+        left: 50%;
+        animation: flyUp1 8.2s linear infinite;
+        animation-delay: 4.1s;
+      }
+      .float-img-8 {
+        left: 58%;
+        animation: flyUp2 9.1s linear infinite;
+        animation-delay: 0.5s;
+      }
+      .float-img-9 {
+        left: 65%;
+        animation: flyUp1 7.8s linear infinite;
+        animation-delay: 2.8s;
+      }
+      .float-img-10 {
+        left: 72%;
+        animation: flyUp2 8.8s linear infinite;
+        animation-delay: 1.5s;
+      }
+      .float-img-11 {
+        left: 80%;
+        animation: flyUp1 9.2s linear infinite;
+        animation-delay: 3.8s;
+      }
+      .float-img-12 {
+        left: 88%;
+        animation: flyUp2 7.2s linear infinite;
+        animation-delay: 0.2s;
+      }
+      .float-img-13 {
+        left: 95%;
+        animation: flyUp1 8.6s linear infinite;
+        animation-delay: 2.1s;
+      }
+      .float-img-14 {
+        left: 8%;
+        animation: flyUp2 7.6s linear infinite;
+        animation-delay: 4.5s;
+      }
+      .float-img-15 {
+        left: 25%;
+        animation: flyUp1 9.8s linear infinite;
+        animation-delay: 1.1s;
+      }
+      .float-img-16 {
+        left: 45%;
+        animation: flyUp2 8.1s linear infinite;
+        animation-delay: 3.5s;
+      }
+      .float-img-17 {
+        left: 68%;
+        animation: flyUp1 7.4s linear infinite;
+        animation-delay: 0.7s;
+      }
+      .float-img-18 {
+        left: 85%;
+        animation: flyUp2 9.4s linear infinite;
+        animation-delay: 2.9s;
+      }
+
+      /* Mulai animasi setelah surat dibuka */
+      .floating-gallery.play img {
+        animation-play-state: running;
+      }
+
+      /* ==== CONTAINER UTAMA (AMPLOP & SURAT) ==== */
+      .main-wrapper {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+        width: 100%;
+      }
+
+      /* ==== AMPLOP ==== */
+      .envelope-wrapper {
+        position: relative;
+        width: 340px;
+        height: 230px;
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          opacity 0.5s;
+        perspective: 1000px;
+      }
+      .envelope-wrapper:hover {
+        transform: scale(1.03);
+      }
+      .envelope-wrapper.hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.8);
+      }
+
+      .envelope {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #f8d5d0;
+        border-radius: 8px;
+        box-shadow: 0 15px 40px rgba(180, 60, 80, 0.35);
+      }
+      .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-left: 170px solid transparent;
+        border-right: 170px solid transparent;
+        border-bottom: 130px solid #f2bfb9;
+        border-radius: 8px;
+        z-index: 3;
+      }
+      .envelope::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        border-left: 170px solid #f7cbc6;
+        border-right: 170px solid #f7cbc6;
+        border-top: 100px solid transparent;
+        border-bottom: 130px solid #f7cbc6;
+        border-radius: 0 0 8px 8px;
+        z-index: 2;
+      }
+      .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 170px solid transparent;
+        border-right: 170px solid transparent;
+        border-top: 130px solid #e89b93;
+        transform-origin: top center;
+        transition: transform 0.8s ease-in-out;
+        z-index: 4;
+        border-radius: 8px 8px 0 0;
+      }
+      .envelope-wrapper.open .flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+
+      .seal {
+        position: absolute;
+        top: 95px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 60px;
+        background: #d64a5e;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 26px;
+        z-index: 5;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transition:
+          opacity 0.4s,
+          transform 0.4s;
+      }
+      .envelope-wrapper.open .seal {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.3);
+      }
+
+      .hint {
+        position: absolute;
+        bottom: -45px;
+        width: 100%;
+        text-align: center;
+        color: #b03a4e;
+        font-size: 15px;
+        font-style: italic;
+        animation: pulse 1.6s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* ==== ISI / SURAT ==== */
+      .content {
+        max-width: 600px;
+        width: 100%;
+        opacity: 0;
+        pointer-events: none;
+        display: none;
+      }
+      .content.show {
+        display: block;
+        opacity: 1;
+        pointer-events: auto;
+        animation: fadeIn 0.8s ease forwards;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .letter {
+        background: #fffaf5;
+        border-radius: 14px;
+        padding: 30px 26px;
+        box-shadow: 0 18px 45px rgba(150, 60, 80, 0.35);
+        border: 2px dashed #f0b9b5;
+        margin-top: 20px;
+      }
+
+      /* Foto Utama di dalam surat */
+      .main-photo {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .main-photo img {
+        width: 45%;
+        max-width: 400px;
+        height: auto;
+        border-radius: 14px;
+        border: 5px solid #fff;
+        box-shadow: 0 10px 30px rgba(180, 90, 110, 0.35);
+      }
+      .main-caption {
+        font-size: 14px;
+        font-style: italic;
+        color: #b03a4e;
+        margin-top: 10px;
+      }
+
+      .message {
+        font-size: 16px;
+        line-height: 1.9;
+        color: #6b3a44;
+        white-space: pre-line;
+        text-align: left;
+      }
+      .signature {
+        margin-top: 18px;
+        text-align: right;
+        font-size: 15px;
+        font-style: italic;
+        color: #b03a4e;
+      }
+
+      @media (max-width: 420px) {
+        .envelope-wrapper {
+          width: 280px;
+          height: 190px;
+        }
+        .envelope::before {
+          border-left-width: 140px;
+          border-right-width: 140px;
+          border-bottom-width: 105px;
+        }
+        .envelope::after {
+          border-left-width: 140px;
+          border-right-width: 140px;
+          border-top-width: 85px;
+          border-bottom-width: 105px;
+        }
+        .flap {
+          border-left-width: 140px;
+          border-right-width: 140px;
+          border-top-width: 105px;
+        }
+        .seal {
+          top: 78px;
+        }
+        .main-photo img {
+          max-width: 100%;
+        }
+        .floating-gallery img {
+          width: 80px;
+          height: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- FOTO MELAYANG DARI BAWAH KE ATAS (DI LUAR SURAT) -->
+    <div class="floating-gallery" id="floating-gallery">
+      <img src="foto1.jpeg" class="float-img-1" alt="Foto" />
+      <img src="foto2.jpeg" class="float-img-2" alt="Foto" />
+      <img src="foto3.jpeg" class="float-img-3" alt="Foto" />
+      <img src="foto4.jpeg" class="float-img-4" alt="Foto" />
+      <img src="foto5.jpeg" class="float-img-5" alt="Foto" />
+      <img src="foto6.jpeg" class="float-img-6" alt="Foto" />
+      <img src="foto7.jpeg" class="float-img-7" alt="Foto" />
+      <img src="foto8.jpeg" class="float-img-8" alt="Foto" />
+      <img src="foto9.jpeg" class="float-img-9" alt="Foto" />
+      <img src="foto10.jpeg" class="float-img-10" alt="Foto" />
+      <img src="foto11.jpeg" class="float-img-11" alt="Foto" />
+      <img src="foto12.jpeg" class="float-img-12" alt="Foto" />
+      <img src="foto13.jpeg" class="float-img-13" alt="Foto" />
+      <img src="foto14.jpeg" class="float-img-14" alt="Foto" />
+      <img src="foto15.jpeg" class="float-img-15" alt="Foto" />
+      <img src="foto16.jpeg" class="float-img-16" alt="Foto" />
+      <img src="foto17.jpeg" class="float-img-17" alt="Foto" />
+      <img src="foto18.jpeg" class="float-img-18" alt="Foto" />
+    </div>
+
+    <!-- AREA AMPLOP & SURAT -->
+    <div class="main-wrapper">
+      <!-- AMPLOP -->
+      <div class="envelope-wrapper" id="envelope">
+        <div class="envelope"></div>
+        <div class="flap"></div>
+        <div class="seal">❤</div>
+        <div class="hint" id="hint">Klik amplopnya ya bebey 💕</div>
+      </div>
+
+      <!-- ISI SURAT -->
+      <div class="content" id="content">
+        <div class="letter">
+          <!-- FOTO UTAMA: KALIAN BERDUA DI DALAM SURAT -->
+          <div class="main-photo">
+            <img src="FOTO UTAMA.png" alt="Kita berdua" />
+            <div class="main-caption">JOSEPHINE ARTATI LASMIDA SINAGA 🫶🏻</div>
+          </div>
+
+          <div class="message" id="msg"></div>
+          <div class="signature">— Dari aku, Benaya Yoyada manusia tidak peka 🫶🏻</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const envelope = document.getElementById("envelope");
+      const content = document.getElementById("content");
+      const hint = document.getElementById("hint");
+      const floatingGallery = document.getElementById("floating-gallery");
+
+      const pesan = `Josephine Artati Lamisda anak pertamaa yang hebatt dengan ego nyaa yang tinggii HAHAHA, sayangg makasihh udahhh mau percaya sama aku sampai saat ini ga kerasa kitaa udahh 6 bulann yaah?? makasihh yaaa masih mauu bertahan dan sabar samaa akuu, makasihh udahh temenin aku sejauh inii, kamuu ituu perempuann yang udah warnain hari hari akuu, udahh buat pengalaman baru dalam hidupp akuuu. Maaf yaa aku masih belum bisaa pekaa untuk mahamin diri kamuu, tapii tetepp jadiin aku rumahh kamu untuk bersandar dan ceritaa yaa untuk luapin semuaaa pikirann kamuu🫶🏻🫶🏻🫶🏻🫶🏻, semangatt teruss yaaa aku selaluu adaa samaa kamuu, aku ada disampingg kamuu maaf masihh banyakk kurangnyaaa yaaa sayangg, sehatt selaluu cantikknyaa akuu🫶🏻🫶🏻🥹🥹, jangann pernah capee samaa diri akuu iniinyaa, samaa sikapnaku yangg kayak bayikkk😁😁😁. Bebeyyy makasihh yaa untukk semuaanyaa akuu sayangg kamuu bebeyyy Josephine Artati Lasmidaa Sinaga Tuhan berkati selaluu yaa kamu dan sekeluargaa dan setiapp pelayanan, dann usahaa yang kamuu lagi jalaninn sekarangg❤️❤️`;
+
+      let opened = false;
+      envelope.addEventListener("click", () => {
+        if (opened) return;
+        opened = true;
+        envelope.classList.add("open");
+        hint.style.display = "none";
+
+        setTimeout(() => {
+          envelope.classList.add("hidden");
+          content.classList.add("show");
+
+          // Jalanin animasi 18 foto terbang
+          floatingGallery.classList.add("play");
+
+          setTimeout(typeMessage, 1000);
+        }, 800);
+      });
+
+      function typeMessage() {
+        const el = document.getElementById("msg");
+        let i = 0;
+        const speed = 25;
+        function typing() {
+          if (i < pesan.length) {
+            el.textContent += pesan.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+          }
+        }
+        typing();
+      }
+    </script>
+  </body>
+</html>
